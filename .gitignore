@@ -1,0 +1,85 @@
+# .gitignore for Depth Anything LoRA Project
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# Data
+DATASET_DEVOIR/
+*.npy
+*.npz
+
+# Model checkpoints
+checkpoints/*.pth
+checkpoints/*.pt
+!checkpoints/.gitkeep
+
+# Logs
+logs/
+*.log
+runs/
+
+# Outputs
+outputs/
+results/
+
+# TensorBoard
+events.out.tfevents.*
+
+# Depth-Anything-V2 repo
+Depth-Anything-V2/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+temp/
+tmp/
+
+# Docker
+.dockerignore
+
+# Weights & Biases
+wandb/
+
+# PyTorch
+*.pth.tar

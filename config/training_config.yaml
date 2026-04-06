@@ -1,0 +1,106 @@
+# Training Configuration for Depth Anything V2 LoRA Fine-tuning
+
+# Paths
+data:
+  base_dir: "../DATASET_DEVOIR"
+  images_dir: "images"
+  depth_dir: "depth"
+  train_ratio: 0.8
+  
+# Model
+model:
+  encoder: "vitb"  # Options: vits, vitb, vitl, vitg
+  features: 128
+  out_channels: [96, 192, 384, 768]
+  checkpoint_path: "checkpoints/depth_anything_v2_vitb.pth"
+
+# LoRA Configuration
+lora:
+  r: 8                    # Rank
+  alpha: 16               # Scaling factor
+  dropout: 0.05
+  target_modules:
+    - "qkv"
+    - "proj"
+  bias: "none"
+
+# Training
+training:
+  batch_size: 2           # Reduced for RTX 4060 Laptop GPU (8GB VRAM)
+  num_epochs: 50
+  learning_rate: 1.0e-4
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  
+  # Data loading
+  num_workers: 0          # 0 for Windows compatibility
+  pin_memory: true
+  persistent_workers: false
+  
+  # Optimization
+  optimizer: "adamw"
+  scheduler: "onecycle"
+  warmup_epochs: 5
+  
+  # Checkpointing
+  save_every: 5
+  save_best_only: true
+  checkpoint_dir: "checkpoints"
+  
+  # Early stopping
+  early_stopping:
+    enabled: true
+    patience: 10
+    min_delta: 0.001
+
+# Loss
+loss:
+  type: "combined"        # Combined loss works best for depth
+  silog_weight: 1.0       # Scale-invariant loss
+  l1_weight: 0.5          # L1 loss for sharpness
+  berhu_weight: 0.0       # Not using BerHu
+  
+# Metrics
+metrics:
+  - "abs_rel"
+  - "rmse"
+  - "delta1"
+  - "delta2"
+  - "delta3"
+  - "rmse_log"
+  - "sq_rel"
+
+# Data Augmentation
+augmentation:
+  enabled: true
+  horizontal_flip: 0.5
+  brightness: 0.2
+  contrast: 0.2
+  
+# Image preprocessing
+preprocessing:
+  target_size: [518, 518]
+  normalize_rgb:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+  depth_max: 10.0         # Maximum depth in meters for normalization
+
+# Logging
+logging:
+  log_dir: "logs"
+  tensorboard: true
+  log_every: 10           # Log every N batches
+  save_images: true
+  num_images_to_save: 4
+
+# Validation
+validation:
+  validate_every: 1       # Validate every N epochs
+  
+# Device
+device: "cuda"            # cuda or cpu
+mixed_precision: true     # Use automatic mixed precision
+
+# Reproducibility
+seed: 42
+deterministic: false      # Set to true for full reproducibility (slower)
